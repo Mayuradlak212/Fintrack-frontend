@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { Transaction } from '../types';
 import { formatISTDateTime } from '../lib/dateUtils';
+import { useAppSelector } from '../store';
 import ReceiptViewer from './ReceiptViewer';
 import ConfirmDialog from './ConfirmDialog';
 
@@ -52,11 +53,14 @@ export default function TransactionDetailModal({
 }: TransactionDetailModalProps) {
   const [receiptOpen, setReceiptOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const hideAmounts = useAppSelector((state) => state.privacy.hideTransactionAmounts);
 
   if (!tx) return null;
 
   const isCredit    = tx.type === 'credit';
-  const formatted   = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(tx.amount);
+  const formatted   = hideAmounts
+    ? '••••••'
+    : new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(tx.amount);
   const dateStr     = formatISTDateTime(tx.date);
   const createdStr  = tx.createdAt  ? formatISTDateTime(tx.createdAt)  : '—';
   const updatedStr  = tx.updatedAt  ? formatISTDateTime(tx.updatedAt)  : '—';

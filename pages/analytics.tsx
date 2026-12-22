@@ -36,6 +36,7 @@ export default function AnalyticsPage() {
   }, [user, router, dispatch, summary, isLoading]);
 
   const fmt = (n: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
+  const masked = (n: number) => (privacyMode ? '******' : fmt(n));
 
   if (!user) return null;
 
@@ -113,7 +114,7 @@ export default function AnalyticsPage() {
                       animate={{ height: `${(data.credit / maxMonthly) * 100}%` }}
                       transition={{ duration: 0.6, ease: 'easeOut' }}
                       className="flex-1 bg-gradient-to-t from-credit to-credit-light rounded-t-lg min-h-[2px]"
-                      title={`Income: ${fmt(data.credit)}`}
+                      title={`Income: ${masked(data.credit)}`}
                     />
                     {/* Debit bar */}
                     <motion.div
@@ -121,7 +122,7 @@ export default function AnalyticsPage() {
                       animate={{ height: `${(data.debit / maxMonthly) * 100}%` }}
                       transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
                       className="flex-1 bg-gradient-to-t from-debit to-debit-light rounded-t-lg min-h-[2px]"
-                      title={`Expenses: ${fmt(data.debit)}`}
+                      title={`Expenses: ${masked(data.debit)}`}
                     />
                   </div>
                   <span className="text-[10px] text-txt-muted text-center whitespace-nowrap">{data.month}</span>
@@ -162,7 +163,7 @@ export default function AnalyticsPage() {
                   >
                     <div className="flex items-center justify-between text-xs mb-1">
                       <span className="text-txt-secondary font-medium">{cat.category}</span>
-                      <span className="text-txt-muted">{fmt(cat.amount)}</span>
+                      <span className="text-txt-muted">{masked(cat.amount)}</span>
                     </div>
                     <div className="h-2 bg-white/[0.06] rounded-full overflow-hidden">
                       <motion.div

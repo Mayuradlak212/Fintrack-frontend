@@ -16,6 +16,7 @@ export default function DashboardPage() {
   const dispatch = useAppDispatch();
   const { transactions, isLoading: txLoading, isFetched } = useAppSelector((state) => state.transactions);
   const { user, isLoading } = useAppSelector((state) => state.auth);
+  const hideAmounts = useAppSelector((state) => state.privacy.hideTransactionAmounts);
   const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
   const [editTx, setEditTx] = useState<Transaction | null>(null);
@@ -130,7 +131,9 @@ export default function DashboardPage() {
           ) : (
             recent.map((tx, i) => {
               const isCredit = tx.type === 'credit';
-              const fmt = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(tx.amount);
+              const fmt = hideAmounts
+                ? '••••••'
+                : new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(tx.amount);
               const date = formatISTDate(tx.date);
               return (
                 <motion.div
