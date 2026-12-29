@@ -48,6 +48,26 @@ export function formatIST(
 }
 
 /**
+ * Calendar date key in IST as "YYYY-MM-DD" — e.g. "2026-12-29".
+ * Handles ISO 8601 and RFC 2822 strings for safe comparison with <input type="date">.
+ */
+export function toISTDateKey(dateStr: string | undefined | null): string | null {
+  const d = safeDate(dateStr);
+  if (!d) return null;
+  const parts = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'Asia/Kolkata',
+  }).formatToParts(d);
+  const year = parts.find((p) => p.type === 'year')?.value;
+  const month = parts.find((p) => p.type === 'month')?.value;
+  const day = parts.find((p) => p.type === 'day')?.value;
+  if (!year || !month || !day) return null;
+  return `${year}-${month}-${day}`;
+}
+
+/**
  * Coerces any date-like string to a full ISO 8601 string.
  * Handles YYYY-MM-DD, existing ISO strings, and falls back to now.
  */

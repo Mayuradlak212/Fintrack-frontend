@@ -12,6 +12,7 @@ import { addTransaction, updateTransaction, deleteTransaction, fetchAllTransacti
 import { Transaction, TransactionForm } from '../types';
 import { toast } from '../utils/toast';
 import { exportTransactionsToXlsx } from '../lib/exportXlsx';
+import { toISTDateKey } from '../lib/dateUtils';
 
 type FilterType = 'all' | 'credit' | 'debit';
 
@@ -121,8 +122,6 @@ export default function TransactionsPage() {
   const [editTx, setEditTx]     = useState<Transaction | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Debounce date range
-  const debouncedDateRange = useDebouncedValue(dateRange, 500);
   const debouncedSearch = useDebouncedValue(search, 300);
 
   // ── Auth guard ────────────────────────────────────────────────────────────
@@ -141,11 +140,11 @@ export default function TransactionsPage() {
   const filtered = transactions.filter(t => {
     if (filter !== 'all' && t.type !== filter) return false;
 
-    if (debouncedDateRange.from) {
-      if (t?.createdAt && t.createdAt < debouncedDateRange.from) return false;
-    }
-    if (debouncedDateRange.to) {
-      if (t?.createdAt && t.createdAt.slice(0, 10) > debouncedDateRange.to) return false;
+    if (dateRange.from || dateRange.to) {
+      const txDateKey = toISTDateKey(t.date);
+      if (!txDateKey) return false;
+      if (dateRange.from && txDateKey < dateRange.from) return false;
+      if (dateRange.to && txDateKey > dateRange.to) return false;
     }
 
     if (debouncedSearch) {
