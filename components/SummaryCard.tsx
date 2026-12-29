@@ -41,8 +41,8 @@ export default function SummaryCard({ title, amount, icon: Icon, color, delay = 
   const privacyMode = useAppSelector((state) => state.privacy.privacyMode);
 
   const formatted = privacyMode
-    ? '******'
-    : new Intl.NumberFormat('en-US', {
+    ? '••••••'
+    : new Intl.NumberFormat('en-IN', {
         style: 'currency',
         currency: 'INR',
         minimumFractionDigits: 2,
@@ -54,20 +54,22 @@ export default function SummaryCard({ title, amount, icon: Icon, color, delay = 
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.4, ease: 'easeOut' }}
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
-      className={`relative overflow-hidden rounded-2xl p-5 cursor-default ${c.wrapper} ${c.glow}`}
+      className={`relative overflow-hidden rounded-2xl p-5 cursor-default transition-all duration-200 hover:brightness-110 ${c.wrapper} ${c.glow}`}
     >
       {/* Decorative blob */}
       <div className={`absolute -top-10 -right-10 w-28 h-28 rounded-full blur-3xl ${c.blob} pointer-events-none`} />
 
-      <div className="relative flex items-start justify-between">
-        <div>
-          <p className="text-xs font-medium text-txt-muted uppercase tracking-widest mb-2">{title}</p>
-          <p className={`text-2xl font-extrabold tracking-tight leading-none ${c.text} ${privacyMode ? 'tracking-[0.2em]' : ''}`}>
+      <div className="relative flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold text-txt-muted uppercase tracking-widest mb-2">{title}</p>
+          <p className={`text-xl sm:text-2xl font-extrabold tracking-tight leading-none tabular-nums truncate ${c.text} ${privacyMode ? 'tracking-[0.2em]' : ''}`}>
             {formatted}
           </p>
-          {subtitle && <p className="text-xs text-txt-muted mt-1.5">{subtitle}</p>}
+          {subtitle && (
+            <p className="text-xs text-txt-secondary/70 mt-2 font-medium">{subtitle}</p>
+          )}
         </div>
-        <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${c.iconBg} ${c.glow}`}>
+        <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ring-1 ring-white/15 ${c.iconBg} ${c.glow}`}>
           <Icon size={20} className="text-white" />
         </div>
       </div>

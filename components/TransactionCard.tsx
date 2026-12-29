@@ -72,62 +72,63 @@ export default function TransactionCard({ tx, index, onEdit, onDelete }: Transac
                 </span>
               </div>
             </div>
-            <span className={`text-base font-extrabold shrink-0 ${isCredit ? 'text-credit-light' : 'text-debit-light'}`}>
+            <span className={`text-base font-extrabold tabular-nums shrink-0 ${isCredit ? 'text-credit-light' : 'text-debit-light'}`}>
               {isCredit ? '+' : '-'}{formatted}
             </span>
           </div>
 
           {/* Meta row */}
-          <div className="flex flex-wrap items-center gap-2.5 text-xs text-txt-muted">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-txt-muted">
             <span className="flex items-center gap-1">
               <Calendar size={11} />
               {dateStr}
             </span>
 
-
-
-            <span className="flex items-center gap-1">
-              <Tag size={11} />
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-[11px] text-txt-secondary">
+              <Tag size={10} />
               {tx.category}
             </span>
 
             {updatedStr && (
-              <span className="flex items-center gap-1 text-accent-light/70 italic">
-                ✏️ Edited
+              <span className="flex items-center gap-1 text-accent-light/70 italic text-[11px]">
+                Edited
               </span>
             )}
 
             {tx.receiptBase64 && (
               <button
                 onClick={(e) => { e.stopPropagation(); setReceiptOpen(true); }}
-                className="flex items-center gap-1 text-accent-light hover:text-accent transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[11px] text-accent-light hover:bg-accent/20 transition-colors cursor-pointer"
               >
-                <Paperclip size={11} />
+                <Paperclip size={10} />
                 Receipt
               </button>
             )}
           </div>
 
-          {/* Transaction ID pill */}
-          <div className="mt-2 flex items-center gap-1 text-[10px] text-txt-muted/50 font-mono">
-            <Hash size={9} className="shrink-0" />
-            <span className="truncate">{tx.id}</span>
-          </div>
-
-          {/* Actions */}
-          <div className="flex gap-2 mt-3 pt-3 border-t border-white/[0.05]">
-            <button
-              onClick={(e) => { e.stopPropagation(); onEdit(tx); }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/[0.07] text-txt-secondary text-xs font-medium hover:bg-white/[0.09] hover:text-txt-primary transition-all cursor-pointer"
+          {/* Actions + subtle Transaction ID */}
+          <div className="flex items-center justify-between gap-2 mt-3.5 pt-3 border-t border-white/[0.06]">
+            <div className="flex gap-2">
+              <button
+                onClick={(e) => { e.stopPropagation(); onEdit(tx); }}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/[0.07] text-txt-secondary text-xs font-medium hover:bg-white/[0.09] hover:text-txt-primary transition-all cursor-pointer"
+              >
+                <Pencil size={12} /> Edit
+              </button>
+              <button
+                onClick={(e) => { e.stopPropagation(); setConfirmOpen(true); }}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/8 border border-red-500/20 text-debit-light text-xs font-medium hover:bg-red-500/15 transition-all cursor-pointer"
+              >
+                <Trash2 size={12} /> Delete
+              </button>
+            </div>
+            <div
+              title={tx.id}
+              className="hidden sm:flex items-center gap-1 text-[10px] text-txt-muted/50 group-hover:text-txt-muted font-mono max-w-[110px] transition-colors"
             >
-              <Pencil size={12} /> Edit
-            </button>
-            <button
-              onClick={(e) => { e.stopPropagation(); setConfirmOpen(true); }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/8 border border-red-500/20 text-debit-light text-xs font-medium hover:bg-red-500/15 transition-all cursor-pointer"
-            >
-              <Trash2 size={12} /> Delete
-            </button>
+              <Hash size={9} className="shrink-0" />
+              <span className="truncate">{tx.id.slice(0, 8)}</span>
+            </div>
           </div>
         </div>
       </motion.div>
