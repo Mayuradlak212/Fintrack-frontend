@@ -157,7 +157,7 @@ export default function TransactionTable({
       <div className="w-full overflow-x-auto rounded-2xl border border-white/[0.07] bg-bg-card">
         <table className="w-full min-w-[600px] border-collapse">
           <thead>
-            <tr className="border-b border-white/[0.07]">
+            <tr className="border-b border-white/[0.07] bg-white/[0.02]">
               {([
                 ['type', 'Type'],
                 ['description', 'Description'],
@@ -224,7 +224,7 @@ export default function TransactionTable({
                       </td>
 
                       {/* Amount */}
-                      <td className={`${tdCls} font-bold ${isCredit ? 'text-credit-light' : 'text-debit-light'}`}>
+                      <td className={`${tdCls} font-bold tabular-nums whitespace-nowrap ${isCredit ? 'text-credit-light' : 'text-debit-light'}`}>
                         {isCredit ? '+' : '-'}{fmt}
                       </td>
 
@@ -246,7 +246,7 @@ export default function TransactionTable({
 
                       {/* Category */}
                       <td className={tdCls}>
-                        <span className="px-2 py-0.5 rounded-full text-[11px] bg-white/[0.06] text-txt-muted">
+                        <span className="inline-flex px-2.5 py-0.5 rounded-full text-[11px] bg-white/[0.05] border border-white/[0.06] text-txt-secondary whitespace-nowrap">
                           {tx.category}
                         </span>
                       </td>

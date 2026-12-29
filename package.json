@@ -1,7 +1,7 @@
 {
   "name": "frontend",
-  "version": "1.4.2",
-  "description": "Privacy settings fixes and persistence",
+  "version": "1.4.3",
+  "description": "Date filter fix and UI look-and-feel improvements",
   "private": true,
   "scripts": {
     "dev": "next dev",

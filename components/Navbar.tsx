@@ -48,22 +48,28 @@ export default function Navbar({ onHamburger }: NavbarProps) {
         </div>
 
         {/* Center: desktop tabs */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1 p-1 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
           {navItems.map(({ href, label, icon: Icon }) => {
             const active = router.pathname === href;
             return (
-              <Link key={href} href={href} className="no-underline">
-                <motion.div
-                  whileHover={{ y: -1 }}
-                  className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer select-none
+              <Link key={href} href={href} className="no-underline relative">
+                <div
+                  className={`relative flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer select-none
                     ${active
-                      ? 'bg-gradient-to-r from-accent to-accent-light text-white shadow-[0_4px_14px_rgba(124,58,237,0.4)]'
-                      : 'text-txt-secondary hover:text-txt-primary hover:bg-white/5'
+                      ? 'text-white'
+                      : 'text-txt-secondary hover:text-txt-primary hover:bg-white/[0.04]'
                     }`}
                 >
-                  <Icon size={15} />
-                  {label}
-                </motion.div>
+                  {active && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-accent to-accent-light shadow-[0_4px_14px_rgba(124,58,237,0.4)]"
+                    />
+                  )}
+                  <Icon size={15} className="relative z-10" />
+                  <span className="relative z-10">{label}</span>
+                </div>
               </Link>
             );
           })}

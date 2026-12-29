@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, LayoutGrid, List, Search, Filter, Loader2, Download, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Plus, LayoutGrid, List, Search, Filter, Loader2, Download, ChevronLeft, ChevronRight, X, TrendingUp, TrendingDown, Wallet } from 'lucide-react';
 import { useRouter } from 'next/router';
 import Layout from '../components/Layout';
 import TransactionCard from '../components/TransactionCard';
@@ -266,32 +266,47 @@ export default function TransactionsPage() {
       </div>
 
       {/* ── Summary Stats ────────────────────────────────────────────────── */}
-      <div className="flex flex-row gap-2.5 sm:gap-4 mb-4 overflow-x-auto w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-5">
         {/* Total Credit */}
-        <div className="flex-1 min-w-[100px] bg-bg-card border border-white/[0.07] rounded-xl py-2 px-3 sm:p-4 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-16 h-16 bg-emerald-500/5 rounded-full blur-xl pointer-events-none" />
-          <p className="text-[9px] sm:text-xs font-semibold text-txt-muted uppercase tracking-wider">Total Credit</p>
-          <p className="text-xs sm:text-lg font-extrabold text-credit-light mt-0.5">
-            {(privacyMode || hideTransactionAmounts) ? '••••••' : `+${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(summary.total_credit)}`}
-          </p>
+        <div className="bg-bg-card border border-white/[0.07] hover:border-white/[0.13] rounded-2xl p-4 relative overflow-hidden transition-colors flex items-center justify-between gap-3">
+          <div className="absolute top-0 right-0 w-20 h-20 bg-emerald-500/5 rounded-full blur-xl pointer-events-none" />
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-xs font-semibold text-txt-muted uppercase tracking-wider">Total Credit</p>
+            <p className="text-base sm:text-lg font-extrabold text-credit-light mt-1 tabular-nums truncate">
+              {(privacyMode || hideTransactionAmounts) ? '••••••' : `+${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(summary.total_credit)}`}
+            </p>
+          </div>
+          <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center shrink-0">
+            <TrendingUp size={16} className="text-credit-light" />
+          </div>
         </div>
 
         {/* Total Debit */}
-        <div className="flex-1 min-w-[100px] bg-bg-card border border-white/[0.07] rounded-xl py-2 px-3 sm:p-4 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-16 h-16 bg-red-500/5 rounded-full blur-xl pointer-events-none" />
-          <p className="text-[9px] sm:text-xs font-semibold text-txt-muted uppercase tracking-wider">Total Debit</p>
-          <p className="text-xs sm:text-lg font-extrabold text-debit-light mt-0.5">
-            {(privacyMode || hideTransactionAmounts) ? '••••••' : `-${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(summary.total_debit)}`}
-          </p>
+        <div className="bg-bg-card border border-white/[0.07] hover:border-white/[0.13] rounded-2xl p-4 relative overflow-hidden transition-colors flex items-center justify-between gap-3">
+          <div className="absolute top-0 right-0 w-20 h-20 bg-red-500/5 rounded-full blur-xl pointer-events-none" />
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-xs font-semibold text-txt-muted uppercase tracking-wider">Total Debit</p>
+            <p className="text-base sm:text-lg font-extrabold text-debit-light mt-1 tabular-nums truncate">
+              {(privacyMode || hideTransactionAmounts) ? '••••••' : `-${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(summary.total_debit)}`}
+            </p>
+          </div>
+          <div className="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/20 flex items-center justify-center shrink-0">
+            <TrendingDown size={16} className="text-debit-light" />
+          </div>
         </div>
 
         {/* Net Balance */}
-        <div className="flex-1 min-w-[100px] bg-bg-card border border-white/[0.07] rounded-xl py-2 px-3 sm:p-4 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-16 h-16 bg-accent/5 rounded-full blur-xl pointer-events-none" />
-          <p className="text-[9px] sm:text-xs font-semibold text-txt-muted uppercase tracking-wider">Net Balance</p>
-          <p className={`text-xs sm:text-lg font-extrabold mt-0.5 ${summary.balance >= 0 ? 'text-credit-light' : 'text-debit-light'}`}>
-            {(privacyMode || hideTransactionAmounts) ? '••••••' : `${summary.balance >= 0 ? '+' : ''}${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(summary.balance)}`}
-          </p>
+        <div className="bg-bg-card border border-white/[0.07] hover:border-white/[0.13] rounded-2xl p-4 relative overflow-hidden transition-colors flex items-center justify-between gap-3">
+          <div className="absolute top-0 right-0 w-20 h-20 bg-accent/5 rounded-full blur-xl pointer-events-none" />
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-xs font-semibold text-txt-muted uppercase tracking-wider">Net Balance</p>
+            <p className={`text-base sm:text-lg font-extrabold mt-1 tabular-nums truncate ${summary.balance >= 0 ? 'text-credit-light' : 'text-debit-light'}`}>
+              {(privacyMode || hideTransactionAmounts) ? '••••••' : `${summary.balance >= 0 ? '+' : ''}${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(summary.balance)}`}
+            </p>
+          </div>
+          <div className="w-9 h-9 rounded-xl bg-accent/15 border border-accent/25 flex items-center justify-center shrink-0">
+            <Wallet size={16} className="text-accent-light" />
+          </div>
         </div>
       </div>
 
@@ -306,10 +321,20 @@ export default function TransactionsPage() {
               placeholder="Search by description or category…"
               value={search}
               onChange={e => { setSearch(e.target.value); setCurrentPage(1); }}
-              className="w-full pl-9 pr-4 py-2.5 bg-bg-card border border-white/[0.09] rounded-xl text-sm
+              className="w-full pl-9 pr-9 py-2.5 bg-bg-card border border-white/[0.09] rounded-xl text-sm
                 text-txt-primary placeholder:text-txt-muted outline-none
                 focus:ring-2 focus:ring-accent/40 focus:border-accent transition-all"
             />
+            {search && (
+              <button
+                type="button"
+                onClick={() => { setSearch(''); setCurrentPage(1); }}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-txt-muted hover:text-txt-primary hover:bg-white/[0.06] transition-colors cursor-pointer"
+              >
+                <X size={13} />
+              </button>
+            )}
           </div>
 
           <div className="flex flex-row items-center justify-between gap-2 w-full md:w-auto">
@@ -359,8 +384,8 @@ export default function TransactionsPage() {
         <div className="flex flex-wrap items-center gap-3">
           <DateRangePicker value={dateRange} onChange={(dr) => { setDateRange(dr); setCurrentPage(1); }} />
           {isActive && (
-            <span className="text-xs text-accent-light/80 font-medium">
-              📅 Showing{dateRange.from ? ` from ${dateRange.from}` : ''}{dateRange.to ? ` to ${dateRange.to}` : ''}
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent/10 border border-accent/20 text-xs text-accent-light font-medium">
+              Showing{dateRange.from ? ` from ${dateRange.from}` : ''}{dateRange.to ? ` to ${dateRange.to}` : ''}
             </span>
           )}
         </div>
@@ -389,9 +414,21 @@ export default function TransactionsPage() {
             transition={{ duration: 0.2 }}
           >
             {filtered.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-20 gap-2">
-                <span className="text-4xl">🔍</span>
-                <p className="text-sm text-txt-muted">No transactions match your filter</p>
+              <div className="flex flex-col items-center justify-center py-20 gap-2.5 bg-bg-card border border-white/[0.07] rounded-2xl">
+                <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/[0.07] flex items-center justify-center mb-1">
+                  <Search size={20} className="text-txt-muted" />
+                </div>
+                <p className="text-sm font-medium text-txt-secondary">No transactions match your filter</p>
+                <p className="text-xs text-txt-muted">Try adjusting your search, type, or date range</p>
+                {(filter !== 'all' || search || isActive) && (
+                  <button
+                    type="button"
+                    onClick={() => { setFilter('all'); setSearch(''); setDateRange({ from: '', to: '' }); setCurrentPage(1); }}
+                    className="mt-2 px-4 py-2 rounded-xl text-xs font-semibold text-accent-light bg-accent/10 border border-accent/25 hover:bg-accent/20 transition-colors cursor-pointer"
+                  >
+                    Clear all filters
+                  </button>
+                )}
               </div>
             ) : (
               <>
